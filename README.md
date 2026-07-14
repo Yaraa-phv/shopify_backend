@@ -204,10 +204,15 @@ git status
    - **Start Command**: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`  
      (also defined in `Procfile`)
 
+> **Important:** Do **not** use Python 3.14 on Render. This stack needs **3.11**
+> (prebuilt wheels). Without that, `pydantic-core` tries to compile Rust and the
+> build fails with a read-only filesystem error.
+
 ### 3. Environment variables (Render → Environment)
 
 | Key | Value |
 |-----|--------|
+| `PYTHON_VERSION` | `3.11.11` (**required** — stops Render from using 3.14) |
 | `DATABASE_URL` | Your Neon/Render Postgres URL (`postgres://` is OK — auto-normalized) |
 | `SECRET_KEY` | Long random string (required in production) |
 | `ALGORITHM` | `HS256` |
