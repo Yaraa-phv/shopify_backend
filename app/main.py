@@ -14,8 +14,8 @@ from app.exception_handlers import register_exception_handlers
 from app.routes import auth, users, categories, items, cart, checkout, orders, admin
 
 app = FastAPI(
-    title="E-Commerce REST API",
-    description="Storefront + Admin API generated from the ShopFront flowchart & schema.",
+    title="E-Commerce Shopify REST API",
+    description="Storefront(Customer Side) + Admin Side API based on shopify flowchart & schema.",
     version="1.0.0",
 )
 register_exception_handlers(app)
